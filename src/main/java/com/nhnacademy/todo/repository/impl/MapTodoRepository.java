@@ -23,13 +23,18 @@ public class MapTodoRepository implements TodoRepository {
     public Optional<Todo> save(Todo todo) {
         // TODO#7-2: 할 일을 저장소에 저장합니다.
         // Optional.ofNullable() 또는 Optional.of()를 사용하여 결과를 반환하세요.
+        Optional<Todo> optional = Optional.ofNullable(todo);
+        if ( optional.isPresent() ) {
+            storage.put(todo.getId(), todo);
+            return optional;
+        }
         return Optional.empty();
     }
 
     @Override
     public List<Todo> findAll() {
         // TODO#7-3: 저장된 모든 할 일을 반환합니다.
-        return null;
+        return new ArrayList<>(storage.values());
     }
 
     @Override

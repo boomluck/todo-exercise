@@ -28,16 +28,12 @@ public enum TodoStatus {
      */
     public static TodoStatus fromString(String text) {
         // TODO#1-2: 문자열을 입력받아 TodoStatus를 반환합니다.
-        try {
-            for(TodoStatus t : values()) {
-                if(t.getStatus().equals(text) || t.name().equalsIgnoreCase(text)) {
-                    return t;
-                }
+        for(TodoStatus t : values()) {
+            if(t.getStatus().equals(text) || t.name().equalsIgnoreCase(text)) {
+                return t;
             }
         }
-        catch(IllegalArgumentException e) {
-            System.out.println("유효하지 않은 입력입니다." + e.getMessage());
-        }
+        throw new IllegalArgumentException("유효하지 않은 입력입니다." + text);
     }
     // TODO#1-5: TodoStatus 구현이 완료되었습니다. 다음 단계인 Todo(TODO#2)로 넘어가세요.
 }
