@@ -3,7 +3,9 @@ package com.nhnacademy.todo.model;
 import com.nhnacademy.todo.validation.TodoValidator;
 
 import java.time.LocalDate;
+import lombok.Getter;
 
+@Getter
 public class Todo {
     // TODO#2-1: 필드를 정의합니다.
     // id(번호), title(제목), todoStatus(상태), dueDate(마감일), description(설명)
@@ -18,48 +20,29 @@ public class Todo {
     // 처음 등록되는 Todo는 항상 READY(또는 IN_PROGRESS) 상태여야 합니다.
     public Todo(long id, String title, LocalDate dueDate) {
         // TODO#2-2-1: 필드 초기화 및 유효성 검사 로직을 작성하세요.
-        this(id, title, null, dueDate); // 매우 간편한 setter 명령, this()
-        TodoValidator.validateFields(id, title, dueDate);
+        this(id, title, null, dueDate); // setter 명령, this(), 첫줄에서만 가능
     }
 
     public Todo(long id, String title, String description, LocalDate dueDate) {
         // TODO#2-2-2: 필드 초기화 및 유효성 검사 로직을 작성하세요.
-        this.id = 0; // 임시 초기화
+        
         TodoValidator.validateFields(id, title, dueDate);
-    }
 
-    // TODO#2-3: Getter 메서드들을 작성합니다.
-    // Tip. 우클릭, source generator, getter와 setter 자동 생성 가능
-    public long getId() {
-        // TODO#2-3-1: id를 반환하세요.
-        return id;
-    }
-
-    public String getTitle() {
-        // TODO#2-3-2: title을 반환하세요.
-        return title;
-    }
-
-    public TodoStatus getTodoStatus() {
-        // TODO#2-3-3: todoStatus를 반환하세요.
-        return todoStatus;
-    }
-
-    public LocalDate getDueDate() {
-        // TODO#2-3-4: dueDate를 반환하세요.
-        return dueDate;
-    }
-    
-    public String getDescription() {
-        // TODO#2-3-5: description을 반환하세요.
-        return description;
+        this.id = id;
+        this.title = title;
+        this.description = description;
+        this.dueDate = dueDate;
     }
 
     // TODO#2-4: 수정 메서드를 작성합니다.
     // 제목, 설명, 마감일을 수정할 수 있습니다. 수정 시 유효성 검사를 수행합니다.
     public void update(String title, String description, LocalDate dueDate) {
         // TODO#2-4: 유효성 검사 후 필드를 업데이트하세요.
-        TodoValidator.validateUpdateFields(title, dueDate);
+        //TodoValidator.validateUpdateFields(title, dueDate);
+
+        this.title = title;
+        this.description = description;
+        this.dueDate = dueDate;
     }
 
     // TODO#2-5: 상태 변경 메서드를 작성합니다.

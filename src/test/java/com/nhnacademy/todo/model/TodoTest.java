@@ -22,8 +22,10 @@ class TodoTest {
      * 참고: https://junit.org/junit5/docs/current/user-guide/#writing-tests-annotations
      */
     @BeforeEach
+    
     void setUp() {
         todo = new Todo(ID, TITLE, DESCRIPTION, DUE_DATE);
+        assertNotNull(todo);
     }
 
     /**
@@ -35,6 +37,9 @@ class TodoTest {
         // TODO#3-2: assertEquals 등을 사용하여 필드 값이 올바른지 확인하세요.
         // 예시: assertEquals(ID, todo.getId());
         assertEquals(ID, todo.getId());
+        assertEquals(TITLE, todo.getTitle());
+        assertEquals(DESCRIPTION, todo.getDescription());
+        assertEquals(DUE_DATE, todo.getDueDate());
     }
 
     /**
@@ -44,6 +49,10 @@ class TodoTest {
     @DisplayName("Todo 업데이트 테스트")
     void testUpdate() {
         // TODO#3-3: update 메서드 호출 후 필드 값이 변경되었는지 확인하세요.
+        todo.update("No Title", "description", LocalDate.now());
+        assertEquals("No Title", todo.getTitle());
+        assertEquals("description", todo.getDescription());
+        assertEquals(LocalDate.now(), todo.getDueDate());
     }
 
     /**
@@ -55,6 +64,7 @@ class TodoTest {
         // TODO#3-4: assertThrows를 사용하여 예외 발생을 확인하세요.
         // 예시: assertThrows(IllegalArgumentException.class, () -> new Todo(ID, null, DUE_DATE));
         assertThrows(IllegalArgumentException.class, () -> new Todo(ID, null, DUE_DATE));
+        assertThrows(IllegalArgumentException.class, () -> new Todo(ID, "", DUE_DATE));
     }
 
     /**
@@ -64,6 +74,7 @@ class TodoTest {
     @DisplayName("잘못된 ID로 생성 시 예외 발생 테스트")
     void testConstructorWithInvalidId() {
         // TODO#3-5: ID가 0 이하일 때 IllegalArgumentException이 발생하는지 확인하세요.
+        assertThrows(IllegalArgumentException.class, () -> new Todo(0, null, DUE_DATE));
     }
 
     /**
@@ -73,6 +84,7 @@ class TodoTest {
     @DisplayName("과거 날짜의 마감일로 생성 시 예외 발생 테스트")
     void testConstructorWithPastDueDate() {
         // TODO#3-6: 마감일이 오늘 이전일 때 IllegalArgumentException이 발생하는지 확인하세요.
+        assertThrows(IllegalArgumentException.class, () -> new Todo(ID, TITLE, LocalDate.now().minusDays(7)));
     }
 
     // TODO#3-7: TodoTest 작성이 완료되었습니다. 다음 단계인 TodoValidator(TODO#4)로 넘어가세요.

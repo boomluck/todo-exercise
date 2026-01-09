@@ -10,8 +10,8 @@ public class TodoParseException extends RuntimeException {
     // TODO#5-5: CSV 파싱 실패 시 발생하는 예외를 직접 구현하세요.
     // 1. RuntimeException 또는 Exception 중 적절한 것을 상속받으세요.
     // 2. 오류 메시지와 발생 원인(Throwable cause)을 함께 저장할 수 있는 생성자를 만들어보세요.
-    public TodoParseException(String message, RuntimeException cause) {
-        super(message, cause);
+    public TodoParseException(Throwable cause) {
+        super("CSV 파싱(parsing)이 비정상적입니다.", cause);
     }
     // TODO#5-6: 다음 단계인 TodoStorageException(TODO#5-6)으로 넘어가세요.
 }

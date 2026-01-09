@@ -19,11 +19,21 @@ import com.nhnacademy.todo.model.TodoStatus;
  * - Java Exceptions 가이드: https://dev.java/learn/exceptions/
  * - Checked vs Unchecked Exceptions (Baeldung): https://www.baeldung.com/java-checked-unchecked-exceptions
  */
-public class AlreadyInStatusException extends IllegalStateException {
+public class AlreadyInStatusException extends RuntimeException {
     // TODO#5-1: 이미 동일한 상태일 때 발생하는 예외를 구현하세요.
     // 어떤 예외(RuntimeException 등)를 상속받아야 할지 고민해보세요.
     // 생성자에서 상태(TodoStatus)를 받아 적절한 메시지를 설정하세요.
+    
+    // public AlreadyInStatusException(TodoStatus todoStatus) {
+    //     super("이미 동일한 상태입니다.");
+
     public AlreadyInStatusException(TodoStatus todoStatus) {
-        super("이미 동일한 상태입니다.");
+        super("Todo는 이미 %s 상태입니다.".formatted(todoStatus));
+        
+        //Todo는 이미
+        //Todo는 이미 READY
+        //상태입니다.
+        //TODO는 이미 READY 상태입니다.    
+        //메시지에 + 연산자로 메시지를 이어서 만들면 피연산자 하나하나씩 만들어져서 총 4개의 객체가 만들어지니 메모리 낭비라는 설명
     }
 }

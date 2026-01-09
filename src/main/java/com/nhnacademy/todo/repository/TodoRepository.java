@@ -12,6 +12,9 @@ import java.util.Optional;
  * 서비스 계층과 데이터 저장소 계층 간의 '약한 결합(Loose Coupling)'을 유지할 수 있습니다.
  * 이를 통해 나중에 저장소의 구현 방식(Map, List, CSV, DB 등)이 바뀌어도 서비스 코드를 수정할 필요가 없습니다.
  */
+
+// 인터페이스는 약속을 모아 놓은 곳, 약속의 내용(구현)은 따로 정의.
+// 인터페이스에는 수정할 것이 없음. 수정해서도 안 됨.
 public interface TodoRepository {
     
     // TODO#6-1: 할 일을 저장합니다.

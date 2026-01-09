@@ -17,8 +17,8 @@ public class TodoStorageException extends Exception {
     // TODO#5-6: 파일 저장소 작업 중 발생하는 예외를 Checked Exception으로 구현하세요.
     // 1. Exception 클래스를 상속받으세요.
     // 2. 생성자에서 오류 메시지(message)와 원인이 되는 예외(cause, 예: IOException)를 받아 부모 클래스에 전달하세요.
-    public TodoStorageException(String message, IOException cause) {
-        super(message, cause);
+    public TodoStorageException(Throwable cause) {
+        super("저장소에 에러가 발생하였습니다.", cause);
     }
     // TODO#5-7: 모든 예외 클래스 구현이 완료되었습니다. 다음 단계인 TodoRepository 인터페이스 정의(TODO#6)로 넘어가세요.
 }

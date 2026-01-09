@@ -10,7 +10,7 @@ public class TodoNotFoundException extends RuntimeException {
     // TODO#5-4: 할 일을 찾을 수 없을 때 발생하는 예외를 구현하세요.
     // 생성자에서 찾지 못한 ID를 받아 적절한 메시지를 설정하세요.
     public TodoNotFoundException(long id) {
-        super("해당 id의 할 일이 없습니다.");
+        super("해당 ID[%d]를 가진 할 일이 없습니다.".formatted(id));
     }
 
     // TODO#5-5: 다음 단계인 TodoParseException(TODO#5-5)으로 넘어가세요.

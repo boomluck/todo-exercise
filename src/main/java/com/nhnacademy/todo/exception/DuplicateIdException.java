@@ -11,6 +11,6 @@ public class DuplicateIdException extends RuntimeException {
     // TODO#5-2: 중복된 ID가 존재할 때 발생하는 예외를 구현하세요.
     // 생성자에서 중복된 ID를 받아 적절한 메시지를 부모 클래스(super)에 전달하세요.
     public DuplicateIdException(long id) {
-        super("중복된 ID입니다.");
+        super("ID[%d]은/는 중복된 ID입니다.".formatted(id));
     }
 }
