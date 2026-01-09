@@ -26,6 +26,7 @@ import java.util.Optional;
 @DisplayName("Todo Service 테스트")
 class DefaultTodoServiceTest {
     // TODO#19-1: DefaultTodoService의 기능을 테스트합니다.
+    // Mockito는 가짜 객체
     @Mock
     private TodoRepository todoRepository;
     private DefaultTodoService todoService;
