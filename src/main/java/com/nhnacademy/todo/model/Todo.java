@@ -18,7 +18,7 @@ public class Todo {
     // 처음 등록되는 Todo는 항상 READY(또는 IN_PROGRESS) 상태여야 합니다.
     public Todo(long id, String title, LocalDate dueDate) {
         // TODO#2-2-1: 필드 초기화 및 유효성 검사 로직을 작성하세요.
-        this(id, title, null, dueDate);
+        this(id, title, null, dueDate); // 매우 간편한 setter 명령, this()
         TodoValidator.validateFields(id, title, dueDate);
     }
 
@@ -29,6 +29,7 @@ public class Todo {
     }
 
     // TODO#2-3: Getter 메서드들을 작성합니다.
+    // Tip. 우클릭, source generator, getter와 setter 자동 생성 가능
     public long getId() {
         // TODO#2-3-1: id를 반환하세요.
         return id;
